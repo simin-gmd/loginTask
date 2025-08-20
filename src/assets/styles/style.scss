@@ -1,0 +1,65 @@
+@import 'fonts';
+@import 'variables';
+@import 'vuetify/styles/main.sass';
+@import 'override';
+@import 'layout/container';
+@import 'layout/sidebar';
+@import 'layout/topbar';
+@import 'components/VButtons';
+@import 'components/VCard';
+@import 'components/VField';
+@import 'components/VInput';
+@import 'components/VNavigationDrawer';
+@import 'components/VTextField';
+
+@import 'pages/dashboards';
+
+
+body {
+  font-family: 'iransans';
+}
+
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.5s ease;
+}
+
+.fade-enter,
+.fade-leave-to {
+  opacity: 0;
+}
+
+.v-data-table-header__content {
+  font-weight: 700;
+}
+
+.v-overlay__scrim {
+  background: rgba(0, 0, 0);
+  opacity: 0.5;
+}
+
+.FontInter {
+  * {
+    font-family: Inter, ShabnamFaNum, Arial, Helvetica, sans-serif !important;
+  }
+}
+
+.fileInputCustom {
+  .v-label {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0 !important;
+    left: 0 !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translateY(0) !important;
+  }
+}
+
+:root {
+}
+.v-navigation-drawer__scrim {
+  opacity: 0.7;
+}

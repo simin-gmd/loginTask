@@ -1,0 +1,43 @@
+stages:
+  - build
+  - deploy
+
+Build on test server:
+  stage: build
+  tags:
+    - affiliate_test
+  rules:
+    - if: $CI_COMMIT_BRANCH == "dev"
+  script:
+    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+    - docker pull git.faramaham.com:5050/shared/docker_repository/node:20-alpine
+    - echo "VITE_API_BASE_URL=$API_BASE_STAGE" >> .env
+    - docker compose -f docker-compose-dev.yml build
+    - docker compose -f docker-compose-dev.yml down
+    - docker compose -f docker-compose-dev.yml up -d
+
+Build Production image in test server:
+  stage: build
+  tags:
+    - affiliate_test
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+  script:
+    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+    - docker pull git.faramaham.com:5050/shared/docker_repository/node:20-alpine
+    - echo "VITE_API_BASE_URL=$API_BASE_PRODUCTION" >> .env
+    - echo "NUXT_CLIENT_CALLBACK_URL=$CLIENT_CALLBACK_URL" >> .env
+    - docker build -t git.faramaham.com:5050/asp/sport-razavi/front-admin:prod .
+    - docker push git.faramaham.com:5050/asp/sport-razavi/front-admin:prod
+
+Build on ASTQ server:
+  stage: deploy
+  tags:
+    - razavi
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+  script:
+    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+    - docker pull git.faramaham.com:5050/asp/sport-razavi/front-admin:prod
+    - docker compose -f docker-compose-prod.yml down
+    - docker compose -f docker-compose-prod.yml up -d

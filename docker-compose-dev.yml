@@ -1,0 +1,16 @@
+version: '3.9'
+
+networks:
+  default:
+    name: sport_admin_net
+    external: true
+services:
+  sport_admin_view:
+    container_name: sport_admin_view
+    image: sportrazavi/adminview
+    restart: always
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - 3004:4173
